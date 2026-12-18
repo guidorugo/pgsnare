@@ -24,7 +24,6 @@ pub mod tls;
 
 /// Entry point of the `pgsnare` binary: runs the command line of this
 /// process.
-#[must_use]
 pub fn main() -> ExitCode {
     cli::main()
 }

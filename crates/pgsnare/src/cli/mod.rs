@@ -102,7 +102,6 @@ impl Command {
 }
 
 /// Runs the command line of this process.
-#[must_use]
 pub fn main() -> ExitCode {
     ExitCode::from(run_from(std::env::args_os()))
 }
