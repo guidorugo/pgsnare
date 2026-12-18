@@ -114,7 +114,7 @@ COPY --from=build /out/pgsnare /pgsnare
 # Nothing installs a package at run time: the process is not root, holds no
 # capability and has a read-only root filesystem when started as the chart
 # and the examples start it.
-FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS image
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS image
 
 LABEL org.opencontainers.image.title="pgsnare" \
       org.opencontainers.image.description="A PostgreSQL proxy that detects data theft with honeytokens" \
@@ -136,8 +136,15 @@ LABEL org.opencontainers.image.title="pgsnare" \
 # build stops here, and the version is raised with it. The database of
 # installed packages (/lib/apk/db) is kept, so a scanner and an SBOM still
 # see what the image holds. No cache is kept.
+#
+# The shell of the base (busybox) is raised to the release that carries the
+# fixes for the advisories the scan finds in the one the base holds
+# (CVE-2026-38753, CVE-2026-38754 and CVE-2026-38755, all of high severity).
+# Remove the line when the base digest above is raised to one that holds
+# this release or a later one.
 RUN set -eu; \
     apk add --no-cache 'ca-certificates-bundle=20261020-r0'; \
+    apk add --no-cache --upgrade 'busybox=1.38.0-r13' 'busybox-binsh=1.38.0-r13'; \
     apk del --no-cache apk-tools libapk libssl3 libcrypto3 ssl_client zlib; \
     test ! -e /sbin/apk; \
     test -s /etc/ssl/certs/ca-certificates.crt; \
