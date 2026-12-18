@@ -114,7 +114,7 @@ COPY --from=build /out/pgsnare /pgsnare
 # Nothing installs a package at run time: the process is not root, holds no
 # capability and has a read-only root filesystem when started as the chart
 # and the examples start it.
-FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS image
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS image
 
 LABEL org.opencontainers.image.title="pgsnare" \
       org.opencontainers.image.description="A PostgreSQL proxy that detects data theft with honeytokens" \
